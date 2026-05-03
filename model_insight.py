@@ -106,11 +106,17 @@ with row1l:
         hoverinfo="none",
     ))
     fig_cm.update_layout(
-        **{k:v for k,v in PLOT_LAYOUT.items() if k not in ("xaxis","yaxis")},
-        height=320,
-        xaxis=dict(side="bottom", gridcolor="rgba(0,0,0,0)"),
-        yaxis=dict(gridcolor="rgba(0,0,0,0)"),
-        font=dict(family="DM Sans, sans-serif", color="rgba(255,255,255,0.7)", size=13),
+        **{
+            **{k: v for k, v in PLOT_LAYOUT.items() if k not in ("xaxis", "yaxis")},
+            "height": 320,
+            "xaxis": dict(side="bottom", gridcolor="rgba(0,0,0,0)"),
+            "yaxis": dict(gridcolor="rgba(0,0,0,0)"),
+            "font": dict(
+                family="DM Sans, sans-serif",
+                color="rgba(255,255,255,0.7)",
+                size=13,
+            ),
+        }
     )
     st.plotly_chart(fig_cm, use_container_width=True, config={"displayModeBar": False})
 
@@ -173,8 +179,15 @@ with r2l:
         textposition="outside",
         textfont=dict(size=10, color="rgba(255,255,255,0.45)"),
     ))
-    fig_sf.update_layout(**PLOT_LAYOUT, height=380, showlegend=False,
-                         xaxis_title="P(token | Spam)", margin=dict(l=8, r=60, t=16, b=16))
+    fig_sf.update_layout(
+        **{
+            **PLOT_LAYOUT,
+            "height": 380,
+            "showlegend": False,
+            "xaxis_title": "P(token | Spam)",
+            "margin": dict(l=8, r=60, t=16, b=16),
+        }
+    )
     st.plotly_chart(fig_sf, use_container_width=True, config={"displayModeBar": False})
 
 with r2r:
@@ -188,8 +201,15 @@ with r2r:
         textposition="outside",
         textfont=dict(size=10, color="rgba(255,255,255,0.45)"),
     ))
-    fig_hf.update_layout(**PLOT_LAYOUT, height=380, showlegend=False,
-                         xaxis_title="P(token | Ham)", margin=dict(l=8, r=60, t=16, b=16))
+    fig_hf.update_layout(
+        **{
+            **PLOT_LAYOUT,
+            "height": 380,
+            "showlegend": False,
+            "xaxis_title": "P(token | Ham)",
+            "margin": dict(l=8, r=60, t=16, b=16),
+        }
+    )
     st.plotly_chart(fig_hf, use_container_width=True, config={"displayModeBar": False})
 
 st.markdown("<br/>", unsafe_allow_html=True)

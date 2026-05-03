@@ -185,8 +185,15 @@ with r4l:
         text=list(counts_s)[::-1], textposition="outside",
         textfont=dict(size=11, color="rgba(255,255,255,0.5)"),
     ))
-    fig7.update_layout(**PLOT_LAYOUT, height=360, showlegend=False,
-                       xaxis_title="Frequency", margin=dict(l=8, r=48, t=16, b=16))
+    fig7.update_layout(
+        **{
+            **PLOT_LAYOUT,
+            "height": 360,
+            "showlegend": False,
+            "xaxis_title": "Frequency",
+            "margin": dict(l=8, r=48, t=16, b=16),
+        }
+    )
     st.plotly_chart(fig7, use_container_width=True, config={"displayModeBar": False})
 
 with r4r:
@@ -199,8 +206,15 @@ with r4r:
         text=list(counts_h)[::-1], textposition="outside",
         textfont=dict(size=11, color="rgba(255,255,255,0.5)"),
     ))
-    fig8.update_layout(**PLOT_LAYOUT, height=360, showlegend=False,
-                       xaxis_title="Frequency", margin=dict(l=8, r=48, t=16, b=16))
+    fig8.update_layout(
+        **{
+            **PLOT_LAYOUT,
+            "height": 360,
+            "showlegend": False,
+            "xaxis_title": "Frequency",
+            "margin": dict(l=8, r=48, t=16, b=16),
+        }
+    )
     st.plotly_chart(fig8, use_container_width=True, config={"displayModeBar": False})
 
 st.markdown("<br/>", unsafe_allow_html=True)
